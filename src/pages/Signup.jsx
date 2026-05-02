@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { signup } from "../api/auth";
 import GoogleButton from "../components/GoogleButton";
+import ThemeToggle from "../components/ThemeToggle";
+import "../styles/auth.css";
 
 export default function Signup() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
-  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -21,32 +22,80 @@ export default function Signup() {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2>Create Account</h2>
-        {error && <p style={styles.error}>{error}</p>}
-        <form onSubmit={handleSubmit}>
-          <input style={styles.input} type="text" placeholder="Full Name"
-            value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-          <input style={styles.input} type="email" placeholder="Email"
-            value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-          <input style={styles.input} type="password" placeholder="Password (min 6 chars)"
-            value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required minLength={6} />
-          <button style={styles.btn} type="submit">Sign Up</button>
+    <div className="auth-page">
+      <ThemeToggle />
+      <div className="auth-card">
+        <div className="auth-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <line x1="19" y1="8" x2="19" y2="14" />
+            <line x1="22" y1="11" x2="16" y2="11" />
+          </svg>
+        </div>
+        <h1 className="auth-title">Create account</h1>
+        <p className="auth-subtitle">Sign up and get started today</p>
+
+        {error && (
+          <div className="auth-error" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            {error}
+          </div>
+        )}
+
+        <form className="auth-form" onSubmit={handleSubmit} noValidate>
+          <div className="form-group">
+            <label className="form-label" htmlFor="signup-name">Full name</label>
+            <input
+              id="signup-name"
+              className="form-input"
+              type="text"
+              placeholder="Jane Smith"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              required
+              autoComplete="name"
+            />
+          </div>
+          <div className="form-group">
+            <label className="form-label" htmlFor="signup-email">Email address</label>
+            <input
+              id="signup-email"
+              className="form-input"
+              type="email"
+              placeholder="you@example.com"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              required
+              autoComplete="email"
+            />
+          </div>
+          <div className="form-group">
+            <label className="form-label" htmlFor="signup-password">Password</label>
+            <input
+              id="signup-password"
+              className="form-input"
+              type="password"
+              placeholder="At least 6 characters"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              required
+              minLength={6}
+              autoComplete="new-password"
+            />
+          </div>
+          <button className="btn-primary" type="submit">Create account</button>
         </form>
+
+        <div className="auth-divider">or</div>
         <GoogleButton />
-        <p style={{ marginTop: "15px" }}>
-          Already have an account? <Link to="/login">Login</Link>
+
+        <p className="auth-footer">
+          Already have an account? <Link to="/login">Sign in</Link>
         </p>
       </div>
     </div>
   );
 }
-
-const styles = {
-  container: { display:"flex", justifyContent:"center", alignItems:"center", height:"100vh", background:"#f0f2f5" },
-  card: { background:"#fff", padding:"40px", borderRadius:"12px", width:"360px", boxShadow:"0 4px 20px rgba(0,0,0,0.1)" },
-  input: { width:"100%", padding:"10px", margin:"8px 0", borderRadius:"8px", border:"1px solid #ccc", fontSize:"15px", boxSizing:"border-box" },
-  btn: { width:"100%", padding:"11px", background:"#4f46e5", color:"#fff", border:"none", borderRadius:"8px", fontSize:"16px", cursor:"pointer", marginTop:"8px" },
-  error: { color:"red", fontSize:"14px" },
-};

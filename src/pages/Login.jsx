@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { login } from "../api/auth";
 import GoogleButton from "../components/GoogleButton";
+import ThemeToggle from "../components/ThemeToggle";
+import "../styles/auth.css";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -20,30 +22,64 @@ export default function Login() {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2>Login</h2>
-        {error && <p style={styles.error}>{error}</p>}
-        <form onSubmit={handleSubmit}>
-          <input style={styles.input} type="email" placeholder="Email"
-            value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-          <input style={styles.input} type="password" placeholder="Password"
-            value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
-          <button style={styles.btn} type="submit">Login</button>
+    <div className="auth-page">
+      <ThemeToggle />
+      <div className="auth-card">
+        <div className="auth-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+        <h1 className="auth-title">Welcome back</h1>
+        <p className="auth-subtitle">Sign in to your account to continue</p>
+
+        {error && (
+          <div className="auth-error" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            {error}
+          </div>
+        )}
+
+        <form className="auth-form" onSubmit={handleSubmit} noValidate>
+          <div className="form-group">
+            <label className="form-label" htmlFor="login-email">Email address</label>
+            <input
+              id="login-email"
+              className="form-input"
+              type="email"
+              placeholder="you@example.com"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              required
+              autoComplete="email"
+            />
+          </div>
+          <div className="form-group">
+            <label className="form-label" htmlFor="login-password">Password</label>
+            <input
+              id="login-password"
+              className="form-input"
+              type="password"
+              placeholder="••••••••"
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              required
+              autoComplete="current-password"
+            />
+          </div>
+          <button className="btn-primary" type="submit">Sign in</button>
         </form>
+
+        <div className="auth-divider">or</div>
         <GoogleButton />
-        <p style={{ marginTop: "15px" }}>
-          No account? <Link to="/signup">Sign up</Link>
+
+        <p className="auth-footer">
+          Don&apos;t have an account? <Link to="/signup">Create one</Link>
         </p>
       </div>
     </div>
   );
 }
-
-const styles = {
-  container: { display:"flex", justifyContent:"center", alignItems:"center", height:"100vh", background:"#f0f2f5" },
-  card: { background:"#fff", padding:"40px", borderRadius:"12px", width:"360px", boxShadow:"0 4px 20px rgba(0,0,0,0.1)" },
-  input: { width:"100%", padding:"10px", margin:"8px 0", borderRadius:"8px", border:"1px solid #ccc", fontSize:"15px", boxSizing:"border-box" },
-  btn: { width:"100%", padding:"11px", background:"#4f46e5", color:"#fff", border:"none", borderRadius:"8px", fontSize:"16px", cursor:"pointer", marginTop:"8px" },
-  error: { color:"red", fontSize:"14px" },
-};
